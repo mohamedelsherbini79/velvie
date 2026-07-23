@@ -40,9 +40,11 @@ async function getCounts() {
 }
 
 const app = express();
-// Render sits behind a proxy; without this express-rate-limit would see every
-// visitor as the same IP (the proxy's) and share one limit across everyone.
-app.set('trust proxy', 1);
+// Render's edge adds its own proxy hop(s) in front of the app. Trusting only
+// one hop picked an unstable intermediate address that changed per request,
+// which silently defeated per-IP rate limiting. Trusting the full chain and
+// reading the leftmost (original client) address in X-Forwarded-For fixes it.
+app.set('trust proxy', true);
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..')));
