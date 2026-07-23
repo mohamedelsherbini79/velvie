@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvei — هوية العلامة التجارية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#3B1F2B;
+    --ink:#211318;
+    --alabaster:#F6F1EC;
+    --clay:#C98A83;
+    --sage:#8FA38A;
+    --gold:#C9A66B;
+    --line:rgba(33,19,24,0.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--alabaster);color:var(--ink);font-family:'Inter','Tajawal',sans-serif;line-height:1.6;}
+  .en{font-family:'Inter',sans-serif;direction:ltr;}
+  .display{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;letter-spacing:0.02em;}
+
+  section{padding:80px 8vw;border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--clay);margin-bottom:18px;direction:ltr;text-align:left;}
+
+  /* HERO */
+  .hero{background:var(--plum);color:var(--alabaster);min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 8vw;}
+  .hero .eyebrow{color:var(--clay);}
+  .wordmark{font-family:'Fraunces',serif;font-size:clamp(72px,14vw,160px);line-height:0.95;letter-spacing:-0.02em;direction:ltr;margin:20px 0;}
+  .tagline-ar{font-family:'Tajawal',sans-serif;font-size:22px;color:var(--clay);font-weight:500;}
+  .tagline-en{font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:rgba(246,241,236,0.55);direction:ltr;margin-top:8px;}
+  .hero-route{width:100%;max-width:680px;height:60px;margin:10px 0;}
+  .hero-route path{fill:none;stroke:var(--clay);stroke-width:2;stroke-linecap:round;}
+
+  /* COLORS */
+  h2{font-family:'Fraunces',serif;font-size:clamp(26px,3vw,38px);font-weight:400;margin-bottom:32px;}
+  .color-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:24px;}
+  .swatch{border-radius:12px;overflow:hidden;}
+  .swatch-color{height:100px;}
+  .swatch-info{padding:14px 16px;background:#fff;border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;}
+  .swatch-name{font-family:'Fraunces',serif;font-size:15px;font-weight:500;}
+  .swatch-hex{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a7a80;direction:ltr;}
+
+  /* TYPOGRAPHY */
+  .type-grid{display:flex;flex-direction:column;gap:28px;margin-top:24px;}
+  .type-sample{padding:24px;border:1px solid var(--line);border-radius:8px;background:#fff;}
+  .type-label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--clay);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;direction:ltr;}
+  .type-display{font-family:'Fraunces',serif;font-size:clamp(36px,5vw,56px);line-height:1.1;font-weight:400;}
+  .type-body{font-size:16px;line-height:1.7;color:#5a4a50;}
+  .type-mono-sample{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:0.04em;color:var(--ink);}
+
+  /* LOGO */
+  .logo-section{display:flex;flex-wrap:wrap;gap:24px;margin-top:32px;}
+  .logo-bg{padding:40px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:16px;flex:1;min-width:220px;}
+  .logo-bg.dark{background:var(--plum);}
+  .logo-bg.light{background:var(--alabaster);border:1px solid var(--line);}
+  .logo-wordmark{font-family:'Fraunces',serif;font-size:42px;letter-spacing:-0.01em;direction:ltr;}
+  .logo-bg.dark .logo-wordmark{color:var(--alabaster);}
+  .logo-bg.light .logo-wordmark{color:var(--plum);}
+  .logo-route{width:160px;height:24px;}
+
+  /* MOCKUPS */
+  .mockup-row{display:flex;flex-wrap:wrap;gap:32px;margin-top:32px;align-items:flex-start;}
+  .jar{width:160px;background:var(--plum);border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(59,31,43,0.2);}
+  .jar-lid{height:20px;background:#2A1520;border-radius:12px 12px 0 0;}
+  .jar-body{padding:20px;text-align:center;color:var(--alabaster);}
+  .jar-body .brand{font-family:'Fraunces',serif;font-size:20px;direction:ltr;}
+  .jar-body .sub{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.12em;color:var(--clay);text-transform:uppercase;direction:ltr;margin-top:4px;}
+  .mini-route{width:60px;height:14px;margin-top:12px;}
+
+  .ig-mock{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;width:220px;}
+  .ig-header{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line);}
+  .ig-avatar{width:40px;height:40px;border-radius:50%;background:var(--plum);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;color:var(--clay);font-size:18px;flex-shrink:0;}
+  .ig-name{font-size:13px;font-weight:600;direction:ltr;}
+  .ig-handle{font-size:11px;color:#8a7a80;direction:ltr;}
+  .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+  .ig-tile{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#fff;}
+
+  /* CONCEPT */
+  .concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:28px;}
+  .concept-card{padding:28px;border:1px solid var(--line);border-radius:10px;background:#fff;}
+  .num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--clay);letter-spacing:0.1em;display:block;margin-bottom:10px;direction:ltr;}
+  .concept-card h3{font-family:'Fraunces',serif;font-size:20px;font-weight:500;margin-bottom:10px;}
+  .concept-card p{font-size:14px;line-height:1.7;color:#6a5a60;}
+
+  footer{padding:40px 8vw 60px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a7a80;direction:ltr;}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow">BRAND IDENTITY — V1 · ABU DHABI, UAE</div>
+  <div class="wordmark">velvei</div>
+  <svg class="hero-route" viewBox="0 0 680 60" preserveAspectRatio="none">
+    <path d="M 20 30 C 180 -10, 300 70, 440 25 S 620 -5, 660 30"/>
+    <circle cx="20" cy="30" r="5" fill="#F6F1EC"/>
+    <circle cx="230" cy="22" r="5" fill="#F6F1EC"/>
+    <circle cx="440" cy="25" r="5" fill="#8FA38A"/>
+    <circle cx="660" cy="30" r="5" fill="#C98A83"/>
+  </svg>
+  <div class="tagline-ar">طريقك المدروس لبشرة صحية</div>
+  <div class="tagline-en">Skin, guided.</div>
+</div>
+
+<!-- CONCEPT -->
+<section>
+  <div class="eyebrow">THE IDEA</div>
+  <h2>المعنى اللي يبني كل قرار تصميم</h2>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <span class="num">01 / VELVET</span>
+      <h3>الملمس والفخامة</h3>
+      <p>لون الموف الداكن (Velvet Plum) هو لون المخمل الحقيقي — فخامة هادئة، مو صارخة.</p>
+    </div>
+    <div class="concept-card">
+      <span class="num">02 / WAY</span>
+      <h3>المسار والتوجيه</h3>
+      <p>الـ route SVG يمثّل روتين العناية — مسار مدروس بأربع خطوات، مو منتجات عشوائية.</p>
+    </div>
+    <div class="concept-card">
+      <span class="num">03 / SCIENCE</span>
+      <h3>الخلفية العلمية</h3>
+      <p>خط المونو للتفاصيل التقنية يعطي إحساس دقة علمية تميّزك عن براندات الجمال العادية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR PALETTE -->
+<section>
+  <div class="eyebrow">COLOR SYSTEM</div>
+  <h2>لوحة الألوان</h2>
+  <div class="color-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#3B1F2B;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Velvet Plum</div>
+        <div class="swatch-hex">#3B1F2B</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#C98A83;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Dusty Clay</div>
+        <div class="swatch-hex">#C98A83</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#8FA38A;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Quiet Sage</div>
+        <div class="swatch-hex">#8FA38A</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#C9A66B;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Warm Gold</div>
+        <div class="swatch-hex">#C9A66B</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F6F1EC;border:1px solid #e8e0d8;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Alabaster</div>
+        <div class="swatch-hex">#F6F1EC</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#211318;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Deep Ink</div>
+        <div class="swatch-hex">#211318</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section>
+  <div class="eyebrow">TYPOGRAPHY</div>
+  <h2>نظام الخطوط</h2>
+  <div class="type-grid">
+    <div class="type-sample">
+      <div class="type-label">DISPLAY — Fraunces</div>
+      <div class="type-display en">velvei — Skin, guided.</div>
+      <div style="font-family:'Fraunces',serif;font-size:24px;font-style:italic;color:var(--clay);margin-top:8px;">طريقك المدروس</div>
+    </div>
+    <div class="type-sample">
+      <div class="type-label">BODY — Inter + Tajawal</div>
+      <p class="type-body">عناية بالبشرة مبنية على خلفية صيدلانية حقيقية. كل منتج، كل خطوة، مدروسة ومختارة بعناية.</p>
+    </div>
+    <div class="type-sample">
+      <div class="type-label">MONO — IBM Plex Mono</div>
+      <div class="type-mono-sample en">01 / CLEANSE · 02 / REPAIR · 03 / TREAT · 04 / PROTECT<br>#3B1F2B · barrier repair · 50ml · @velvei.ae</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO VERSIONS -->
+<section>
+  <div class="eyebrow">LOGO</div>
+  <h2>الشعار على خلفيات مختلفة</h2>
+  <div class="logo-section">
+    <div class="logo-bg dark">
+      <div class="logo-wordmark">velvei</div>
+      <svg class="logo-route" viewBox="0 0 160 24" style="width:160px;height:24px;">
+        <path d="M 8 12 C 40 2, 70 22, 100 10 S 148 2, 156 12" fill="none" stroke="#C98A83" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="8" cy="12" r="3" fill="#F6F1EC"/>
+        <circle cx="60" cy="8" r="3" fill="#8FA38A"/>
+        <circle cx="100" cy="10" r="3" fill="#C9A66B"/>
+        <circle cx="156" cy="12" r="3" fill="#C98A83"/>
+      </svg>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(246,241,236,0.4);direction:ltr;letter-spacing:0.1em;">ON DARK</div>
+    </div>
+    <div class="logo-bg light">
+      <div class="logo-wordmark">velvei</div>
+      <svg class="logo-route" viewBox="0 0 160 24" style="width:160px;height:24px;">
+        <path d="M 8 12 C 40 2, 70 22, 100 10 S 148 2, 156 12" fill="none" stroke="#C98A83" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="8" cy="12" r="3" fill="#3B1F2B"/>
+        <circle cx="60" cy="8" r="3" fill="#8FA38A"/>
+        <circle cx="100" cy="10" r="3" fill="#C9A66B"/>
+        <circle cx="156" cy="12" r="3" fill="#C98A83"/>
+      </svg>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8a7a80;direction:ltr;letter-spacing:0.1em;">ON LIGHT</div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCKUPS -->
+<section style="border-bottom:none;">
+  <div class="eyebrow">APPLIED</div>
+  <h2>كيف تظهر الهوية بالواقع</h2>
+  <div class="mockup-row">
+    <div class="jar">
+      <div class="jar-lid"></div>
+      <div class="jar-body">
+        <div class="brand">velvei</div>
+        <div class="sub">barrier repair · 50ml</div>
+        <svg class="mini-route" viewBox="0 0 60 14">
+          <path d="M2 7 C 15 0, 25 14, 38 6 S 55 0, 58 7" fill="none" stroke="#C98A83" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+    <div class="ig-mock">
+      <div class="ig-header">
+        <div class="ig-avatar">v</div>
+        <div>
+          <div class="ig-name">Velvei</div>
+          <div class="ig-handle">@velvei.ae</div>
+        </div>
+      </div>
+      <div class="ig-grid">
+        <div class="ig-tile" style="background:#3B1F2B;">01</div>
+        <div class="ig-tile" style="background:#C98A83;">02</div>
+        <div class="ig-tile" style="background:#8FA38A;">03</div>
+        <div class="ig-tile" style="background:#211318;">04</div>
+        <div class="ig-tile" style="background:#C9A66B;color:#211318;">05</div>
+        <div class="ig-tile" style="background:#3B1F2B;">06</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>VELVEI — BRAND IDENTITY V1 — PREPARED FOR LAUNCH · ABU DHABI, UAE</footer>
+
+</body>
+</html>

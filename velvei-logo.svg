@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- Dark background version -->
+  <rect width="400" height="120" fill="#3B1F2B" rx="12"/>
+
+  <!-- Wordmark -->
+  <text
+    x="200" y="62"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="52"
+    font-weight="400"
+    letter-spacing="-1"
+    fill="#F6F1EC"
+  >velvei</text>
+
+  <!-- Route path motif -->
+  <path
+    d="M 80 88 C 140 72, 180 104, 220 88 S 300 72, 320 88"
+    fill="none"
+    stroke="#C98A83"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <!-- Route dots -->
+  <circle cx="80" cy="88" r="4" fill="#F6F1EC"/>
+  <circle cx="175" cy="83" r="4" fill="#8FA38A"/>
+  <circle cx="220" cy="88" r="4" fill="#C9A66B"/>
+  <circle cx="320" cy="88" r="4" fill="#C98A83"/>
+
+  <!-- Tagline -->
+  <text
+    x="200" y="108"
+    text-anchor="middle"
+    font-family="'IBM Plex Mono', 'Courier New', monospace"
+    font-size="10"
+    letter-spacing="3"
+    fill="rgba(246,241,236,0.4)"
+  >SKIN, GUIDED.</text>
+</svg>
