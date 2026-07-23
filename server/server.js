@@ -3,6 +3,7 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
+const rateLimit = require('express-rate-limit');
 const { Pool } = require('pg');
 
 const PORT = process.env.PORT || 3000;
@@ -39,13 +40,31 @@ async function getCounts() {
 }
 
 const app = express();
+// Render sits behind a proxy; without this express-rate-limit would see every
+// visitor as the same IP (the proxy's) and share one limit across everyone.
+app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..')));
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-app.get('/api/waitlist/count', async (req, res, next) => {
+const countLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 60,
+  standardHeaders: true,
+  legacyHeaders: false
+});
+
+const joinLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'too_many_requests' }
+});
+
+app.get('/api/waitlist/count', countLimiter, async (req, res, next) => {
   try {
     res.json(await getCounts());
   } catch (err) {
@@ -53,8 +72,15 @@ app.get('/api/waitlist/count', async (req, res, next) => {
   }
 });
 
-app.post('/api/waitlist', async (req, res, next) => {
+app.post('/api/waitlist', joinLimiter, async (req, res, next) => {
   try {
+    // Honeypot: a hidden field real users never see or fill. Bots that
+    // auto-fill every input trip it — pretend success without writing anything.
+    const honeypot = String((req.body && req.body.website) || '').trim();
+    if (honeypot) {
+      return res.status(201).json(await getCounts());
+    }
+
     const email = String((req.body && req.body.email) || '').trim().toLowerCase();
     if (!emailRe.test(email)) {
       return res.status(400).json({ error: 'invalid_email' });

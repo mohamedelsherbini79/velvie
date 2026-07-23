@@ -319,6 +319,7 @@
 
   <div class="notify-form">
     <input type="email" placeholder="بريدك الإلكتروني" id="emailInput" dir="ltr">
+    <input type="text" name="website" id="websiteField" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
     <button onclick="handleJoin()">join →</button>
   </div>
   <div class="notify-note" id="notifyMsg">لا رسائل مزعجة · فقط إشعار الإطلاق</div>
@@ -365,13 +366,14 @@
     const input = document.getElementById('emailInput');
     const msg = document.getElementById('notifyMsg');
     const email = input.value.trim();
+    const website = document.getElementById('websiteField').value;
     if(!email || !email.includes('@')){ return; }
 
     try{
       const res = await fetch('/api/waitlist', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ email })
+        body: JSON.stringify({ email, website })
       });
       const data = await res.json();
 
@@ -385,6 +387,9 @@
         msg.style.color = '#C98A83';
       } else if(data.error === 'seats_full'){
         msg.textContent = 'اكتملت المقاعد المبكرة';
+        msg.style.color = '#C98A83';
+      } else if(data.error === 'too_many_requests'){
+        msg.textContent = 'محاولات كتير خلال وقت قصير، جرّب بعد شوية';
         msg.style.color = '#C98A83';
       } else {
         msg.textContent = 'بريد غير صالح، تأكد منه وحاول مرة ثانية';
