@@ -66,15 +66,27 @@
 النشر على Render
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-نفس DATABASE_URL لازم يتحط في Render (مش في render.yaml نفسه):
+نفس DATABASE_URL و ADMIN_USER و ADMIN_PASSWORD لازم يتحطوا في Render
+(مش في render.yaml نفسه، ده سري):
 Render Dashboard → الخدمة (velvei) → Environment → Add Environment
-Variable → المفتاح DATABASE_URL والقيمة نفس رابط Supabase.
+Variable → لكل واحد فيهم.
 
 من هنا: أي إيميل يسجّل في الفورم بيتخزن دائمًا في Postgres،
 والعداد بيرجع رقم حقيقي (73 وهمي كقاعدة + عدد التسجيلات الحقيقية،
 سقف 100) ومش بيتصفر لو السيرفر أعاد التشغيل. الـ PWA (زرار
 "install app" وعمل offline) بيشتغل بس لما الموقع يتفتح عن طريق
 السيرفر (http://) مش عن طريق فتح الملف مباشرة.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+صفحة الـ Admin (مشاهدة التسجيلات)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/admin → جدول بكل التسجيلات الحقيقية (محمي بباسورد Basic Auth)
+/admin/export.csv → تحميل نفس البيانات كملف CSV
+
+محتاج ADMIN_USER و ADMIN_PASSWORD في .env (محلي) و Environment
+Variables في Render. لو ADMIN_PASSWORD مش متحطة، الصفحة بترفض
+تشتغل (503) بدل ما تفضل مفتوحة من غير حماية.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 BRAND COLORS
