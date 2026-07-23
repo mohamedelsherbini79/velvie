@@ -1,7 +1,9 @@
+require('dotenv').config();
+
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
-const { DatabaseSync } = require('node:sqlite');
+const { Pool } = require('pg');
 
 const PORT = process.env.PORT || 3000;
 const SEAT_LIMIT = 100;
@@ -9,20 +11,29 @@ const SEAT_LIMIT = 100;
 // Real signups are added on top of this offset, capped at SEAT_LIMIT.
 const SEED_OFFSET = 73;
 
-const db = new DatabaseSync(path.join(__dirname, 'velvei.db'));
-db.exec(`
-  CREATE TABLE IF NOT EXISTS waitlist (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    email TEXT NOT NULL UNIQUE,
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
-  )
-`);
+if (!process.env.DATABASE_URL) {
+  console.error('Missing DATABASE_URL. Set it to your Postgres connection string (see .env.example).');
+  process.exit(1);
+}
 
-const countStmt = db.prepare('SELECT COUNT(*) AS n FROM waitlist');
-const insertStmt = db.prepare('INSERT INTO waitlist (email) VALUES (?)');
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false }
+});
 
-function getCounts() {
-  const real = countStmt.get().n;
+async function initDb() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS waitlist (
+      id SERIAL PRIMARY KEY,
+      email TEXT NOT NULL UNIQUE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )
+  `);
+}
+
+async function getCounts() {
+  const { rows } = await pool.query('SELECT COUNT(*)::int AS n FROM waitlist');
+  const real = rows[0].n;
   const count = Math.min(SEED_OFFSET + real, SEAT_LIMIT);
   return { count, limit: SEAT_LIMIT, left: Math.max(SEAT_LIMIT - count, 0) };
 }
@@ -34,33 +45,54 @@ app.use(express.static(path.join(__dirname, '..')));
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-app.get('/api/waitlist/count', (req, res) => {
-  res.json(getCounts());
-});
-
-app.post('/api/waitlist', (req, res) => {
-  const email = String((req.body && req.body.email) || '').trim().toLowerCase();
-  if (!emailRe.test(email)) {
-    return res.status(400).json({ error: 'invalid_email' });
-  }
-
-  const before = getCounts();
-  if (before.count >= SEAT_LIMIT) {
-    return res.status(409).json({ error: 'seats_full', ...before });
-  }
-
+app.get('/api/waitlist/count', async (req, res, next) => {
   try {
-    insertStmt.run(email);
+    res.json(await getCounts());
   } catch (err) {
-    if (String(err.message).includes('UNIQUE')) {
-      return res.status(409).json({ error: 'already_registered', ...getCounts() });
-    }
-    throw err;
+    next(err);
   }
-
-  res.status(201).json(getCounts());
 });
 
-app.listen(PORT, () => {
-  console.log(`Velvei server running -> http://localhost:${PORT}/velvei-experience.html`);
+app.post('/api/waitlist', async (req, res, next) => {
+  try {
+    const email = String((req.body && req.body.email) || '').trim().toLowerCase();
+    if (!emailRe.test(email)) {
+      return res.status(400).json({ error: 'invalid_email' });
+    }
+
+    const before = await getCounts();
+    if (before.count >= SEAT_LIMIT) {
+      return res.status(409).json({ error: 'seats_full', ...before });
+    }
+
+    try {
+      await pool.query('INSERT INTO waitlist (email) VALUES ($1)', [email]);
+    } catch (err) {
+      if (err.code === '23505') {
+        // unique_violation
+        return res.status(409).json({ error: 'already_registered', ...(await getCounts()) });
+      }
+      throw err;
+    }
+
+    res.status(201).json(await getCounts());
+  } catch (err) {
+    next(err);
+  }
 });
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: 'server_error' });
+});
+
+initDb()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Velvei server running -> http://localhost:${PORT}/velvei-experience.html`);
+    });
+  })
+  .catch((err) => {
+    console.error('Failed to initialize database:', err);
+    process.exit(1);
+  });
